@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../model/models/reciters.dart';
-import '../model/models/surah_detail_model.dart';
+import '../../surah/view/surah_detail_screen.dart';
+
 import '../model/repos/quran_repo.dart';
-import '../view_model/detail/detail_cubit.dart';
+
 import '../view_model/surah/surah_cubit.dart';
 
 
@@ -50,15 +50,15 @@ class QuranScreen extends StatelessWidget {
                     ),
                     trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                     onTap: () {
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //     builder: (_) => SurahDetailScreen(
-                      //       surahNumber: surah.number,
-                      //       surahName: surah.name,
-                      //     ),
-                      //   ),
-                      // );
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => SurahDetailScreen(
+                            surahNumber: surah.number,
+                            surahName: surah.name,
+                          ),
+                        ),
+                      );
                     },
                   );
                 },
@@ -74,7 +74,6 @@ class QuranScreen extends StatelessWidget {
     );
   }
 }
-
 
 
 

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-import '../models/surah_detail_model.dart';
+
 import '../models/surah_model.dart';
 
 
@@ -14,6 +14,7 @@ abstract class QuranApi {
     List data = json['data'];
     return data.map((s) => SurahModel.fromJson(s)).toList();
   }
+
 
 
 }
