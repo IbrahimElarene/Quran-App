@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'features/home/view/home_screen.dart';
 import 'features/quran/view/quran_screen.dart';
 
 void main() {
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Quran App',
 
-      home: QuranScreen()
+      home: HomeScreen(onTabChange: (int tabIndex) {  },)
     );
   }
 }
