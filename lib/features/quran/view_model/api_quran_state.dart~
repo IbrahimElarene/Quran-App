@@ -1,0 +1,17 @@
+part of 'api_quran_cubit.dart';
+
+@immutable
+sealed class ApiQuranState {}
+
+final class ApiQuranInitial extends ApiQuranState {}
+final class ApiLoading extends  ApiQuranState{}
+
+final class ApiSuccess extends ApiQuranState {
+  final List<ProductModel> products;
+  ApiSuccess(this.products);
+}
+
+final class ApiError extends ApiQuranState {
+  final String message;
+  ApiError(this.message);
+}

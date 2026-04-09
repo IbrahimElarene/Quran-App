@@ -1,0 +1,106 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../view_model/api_quran_cubit.dart';
+
+class QuranScreen extends StatelessWidget {
+  const QuranScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (BuildContext context) => ApiQuranCubit()..getProduct(),
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text("Store"),
+          centerTitle: true,
+        ),
+
+        body: BlocBuilder<ApiQuranCubit, ApiQuranState>(
+          builder: (context, state) {
+
+            if (state is ApiLoading) {
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
+            }
+
+            if (state is ApiSuccess) {
+              return GridView.builder(
+                padding: const EdgeInsets.all(10),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 0.7,
+                ),
+                itemCount: state.products.length,
+                itemBuilder: (context, index) {
+                  final product = state.products[index];
+                  return Card(
+                    elevation: 4,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Center(
+                              // تم إزالة علامة الـ $ الخاطئة
+                              child: Image.network(
+                                "${product.image}",
+                                height: 120,
+                                // يُفضل وضع هذا السطر لتفادي أخطاء التحميل
+                                errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          // تم تغيير price إلى title لعرض اسم المنتج
+                          Text(
+                            "${product.title}",
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            "\$${product.price}",
+                            style: const TextStyle(
+                              color: Colors.green,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Row(
+                            children: [
+                              const Icon(Icons.star, color: Colors.amber, size: 18),
+                              const SizedBox(width: 4),
+                              // تم إضافة .rate لعرض التقييم الصحيح
+                              Text("${product.rating?.rate ?? 0.0}"),
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              );
+            }
+
+            if (state is ApiError) {
+              return Center(child: Text(state.message));
+            }
+
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+  }
+}
